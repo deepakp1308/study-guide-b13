@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B13 Variation and Selection — Cambridge IGCSE Biology Study Guide — Interactive Quiz</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, 'Helvetica Neue', sans-serif;
+    background: #f5f7fa;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+  .header {
+    background: #1a3c5e;
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 { font-size: 24px; margin-bottom: 4px; }
+  .header p { opacity: 0.8; font-size: 14px; }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .progress-bar {
+    background: #e0e0e0;
+    border-radius: 8px;
+    height: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: #2a5f8f;
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 8px;
+  }
+  .score-display {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .question-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: none;
+  }
+  .question-card.active { display: block; }
+  .question-card .q-number {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .question-card .q-type {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #1a3c5e;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .question-card .q-text {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option:hover { border-color: #2a5f8f; background: #f0f4ff; }
+  .option.selected { border-color: #2a5f8f; background: #e8f0fe; }
+  .option.correct { border-color: #2d8a4e; background: #e8f5e9; }
+  .option.wrong { border-color: #c62828; background: #ffebee; }
+  .option:disabled { cursor: default; opacity: 0.85; }
+  .tf-btns { display: flex; gap: 12px; }
+  .tf-btns button {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+  }
+  .tf-btns button:hover { border-color: #2a5f8f; }
+  .tf-btns button.correct { border-color: #2d8a4e; background: #e8f5e9; }
+  .tf-btns button.wrong { border-color: #c62828; background: #ffebee; }
+  .freeform-area {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .explanation {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-left: 3px solid #2a5f8f;
+    border-radius: 4px;
+    font-size: 14px;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+  .nav-btns button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-next { background: #2a5f8f; color: white; }
+  .btn-next:hover { background: #1a3c5e; }
+  .btn-reveal { background: #e0e0e0; color: #333; }
+  .btn-reveal:hover { background: #d0d0d0; }
+  .results-card {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: none;
+  }
+  .results-card h2 { font-size: 28px; margin-bottom: 8px; }
+  .results-card .score-big {
+    font-size: 64px;
+    font-weight: 700;
+    color: #2a5f8f;
+    margin: 16px 0;
+  }
+  .results-card .grade { font-size: 18px; margin-bottom: 24px; }
+  .btn-restart {
+    padding: 12px 32px;
+    background: #2a5f8f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>B13 Variation and Selection — Cambridge IGCSE Biology Study Guide</h1>
+  <p>Interactive Study Quiz</p>
+</div>
+<div class="container">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="score-display" id="scoreDisplay">Question 1 of —</div>
+  <div id="questionsContainer"></div>
+  <div class="results-card" id="resultsCard">
+    <h2>Quiz Complete!</h2>
+    <div class="score-big" id="finalScore">0%</div>
+    <div class="grade" id="gradeText"></div>
+    <button class="btn-restart" onclick="restart()">Try Again</button>
+  </div>
+</div>
+<script>
+const DATA = {"title": "B13 Variation and Selection \u2014 Cambridge IGCSE Biology Study Guide", "mcq": [{"id": "term_0", "type": "mcq", "question": "What is the definition of <b>Variation</b>?", "options": ["The tendency of organisms to produce many more offspring than will survive to adulthood", "A group of organisms of the same species living in the same area at the same time", "The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation", "Differences between individuals belonging to the same species"], "correct": 3, "explanation": "Differences between individuals belonging to the same species"}, {"id": "term_1", "type": "mcq", "question": "What is the definition of <b>Discontinuous variation</b>?", "options": ["Characteristics that help an organism survive in its particular environment", "A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category", "A random change in the base sequence of DNA", "Variation where there is a limited number of phenotypes with distinct categories, such as blood groups A, B, AB, and O"], "correct": 3, "explanation": "Variation where there is a limited number of phenotypes with distinct categories, such as blood groups A, B, AB, and O"}, {"id": "term_2", "type": "mcq", "question": "What is the definition of <b>Continuous variation</b>?", "options": ["A substance taken into the body that modifies or affects chemical reactions in the body", "A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category", "Another name for selective breeding; the process by which humans select organisms with desirable features to breed", "Variation where an individual can have any phenotype in a complete range between two extremes, with no distinct categories"], "correct": 3, "explanation": "Variation where an individual can have any phenotype in a complete range between two extremes, with no distinct categories"}, {"id": "term_3", "type": "mcq", "question": "What is the definition of <b>Mutation</b>?", "options": ["A type of chart used to display continuous variation, where bars touch each other and the x-axis has a continuous scale", "A genetic change; it is the way that new alleles are formed", "A group of organisms of the same species living in the same area at the same time", "The process by which humans choose organisms with desirable characteristics to breed together, also called artificial selection"], "correct": 1, "explanation": "A genetic change; it is the way that new alleles are formed"}, {"id": "term_4", "type": "mcq", "question": "What is the definition of <b>Gene mutation</b>?", "options": ["The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation", "An environmental factor that gives an advantage to individuals with a particular characteristic, such as predation by birds", "A random change in the base sequence of DNA", "A group of organisms of the same species living in the same area at the same time"], "correct": 2, "explanation": "A random change in the base sequence of DNA"}, {"id": "term_5", "type": "mcq", "question": "What is the definition of <b>Allele</b>?", "options": ["An alternative form of a gene that can occupy the same position on a chromosome", "A group of organisms of the same species living in the same area at the same time", "A type of chart used to display continuous variation, where bars touch each other and the x-axis has a continuous scale", "Another name for selective breeding; the process by which humans select organisms with desirable features to breed"], "correct": 0, "explanation": "An alternative form of a gene that can occupy the same position on a chromosome"}, {"id": "term_6", "type": "mcq", "question": "What is the definition of <b>Phenotype</b>?", "options": ["A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category", "The observable characteristics of an organism, resulting from the interaction of its genotype with the environment", "A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "A random change in the base sequence of DNA"], "correct": 1, "explanation": "The observable characteristics of an organism, resulting from the interaction of its genotype with the environment"}, {"id": "term_7", "type": "mcq", "question": "What is the definition of <b>Population</b>?", "options": ["The idea that the best-adapted individuals in a population are most likely to survive and reproduce", "A group of organisms of the same species living in the same area at the same time", "A genetic change; it is the way that new alleles are formed", "Another name for selective breeding; the process by which humans select organisms with desirable features to breed"], "correct": 1, "explanation": "A group of organisms of the same species living in the same area at the same time"}, {"id": "term_8", "type": "mcq", "question": "What is the definition of <b>Adaptive features</b>?", "options": ["The process, resulting from natural selection, by which populations become better adapted to survive and reproduce in their environment over many generations", "Variation where an individual can have any phenotype in a complete range between two extremes, with no distinct categories", "Characteristics that help an organism survive in its particular environment", "A substance taken into the body that modifies or affects chemical reactions in the body"], "correct": 2, "explanation": "Characteristics that help an organism survive in its particular environment"}, {"id": "term_9", "type": "mcq", "question": "What is the definition of <b>Natural selection</b>?", "options": ["Variation where there is a limited number of phenotypes with distinct categories, such as blood groups A, B, AB, and O", "A substance taken into the body that modifies or affects chemical reactions in the body", "A genetic change; it is the way that new alleles are formed", "The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation"], "correct": 3, "explanation": "The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation"}, {"id": "term_10", "type": "mcq", "question": "What is the definition of <b>Adaptation</b>?", "options": ["Another name for selective breeding; the process by which humans select organisms with desirable features to breed", "The process, resulting from natural selection, by which populations become better adapted to survive and reproduce in their environment over many generations", "The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation", "The shape produced when continuous variation data are plotted as a line graph, with most values near the mean"], "correct": 1, "explanation": "The process, resulting from natural selection, by which populations become better adapted to survive and reproduce in their environment over many generations"}, {"id": "term_11", "type": "mcq", "question": "What is the definition of <b>Selection pressure</b>?", "options": ["A type of chart used to display continuous variation, where bars touch each other and the x-axis has a continuous scale", "An environmental factor that gives an advantage to individuals with a particular characteristic, such as predation by birds", "Variation where an individual can have any phenotype in a complete range between two extremes, with no distinct categories", "The ability of bacteria to survive treatment with an antibiotic, developed through natural selection"], "correct": 1, "explanation": "An environmental factor that gives an advantage to individuals with a particular characteristic, such as predation by birds"}, {"id": "term_12", "type": "mcq", "question": "What is the definition of <b>Overproduction</b>?", "options": ["The idea that the best-adapted individuals in a population are most likely to survive and reproduce", "A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category", "A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "The tendency of organisms to produce many more offspring than will survive to adulthood"], "correct": 3, "explanation": "The tendency of organisms to produce many more offspring than will survive to adulthood"}, {"id": "term_13", "type": "mcq", "question": "What is the definition of <b>Struggle for existence</b>?", "options": ["Variation where an individual can have any phenotype in a complete range between two extremes, with no distinct categories", "Competition for limited resources (food, water, shelter) that determines which individuals survive", "An environmental factor that gives an advantage to individuals with a particular characteristic, such as predation by birds", "An antibiotic that kills bacteria by preventing them from forming cell walls, causing them to burst open"], "correct": 1, "explanation": "Competition for limited resources (food, water, shelter) that determines which individuals survive"}, {"id": "term_14", "type": "mcq", "question": "What is the definition of <b>Survival of the fittest</b>?", "options": ["A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "Differences between individuals belonging to the same species", "The idea that the best-adapted individuals in a population are most likely to survive and reproduce", "An environmental factor that gives an advantage to individuals with a particular characteristic, such as predation by birds"], "correct": 2, "explanation": "The idea that the best-adapted individuals in a population are most likely to survive and reproduce"}, {"id": "term_15", "type": "mcq", "question": "What is the definition of <b>Industrial melanism</b>?", "options": ["The process, resulting from natural selection, by which populations become better adapted to survive and reproduce in their environment over many generations", "The increase in dark-coloured forms of organisms in polluted industrial areas, as seen in the peppered moth", "The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation", "The ability of bacteria to survive treatment with an antibiotic, developed through natural selection"], "correct": 1, "explanation": "The increase in dark-coloured forms of organisms in polluted industrial areas, as seen in the peppered moth"}, {"id": "term_16", "type": "mcq", "question": "What is the definition of <b>Drug</b>?", "options": ["An alternative form of a gene that can occupy the same position on a chromosome", "The shape produced when continuous variation data are plotted as a line graph, with most values near the mean", "A substance taken into the body that modifies or affects chemical reactions in the body", "Variation where an individual can have any phenotype in a complete range between two extremes, with no distinct categories"], "correct": 2, "explanation": "A substance taken into the body that modifies or affects chemical reactions in the body"}, {"id": "term_17", "type": "mcq", "question": "What is the definition of <b>Antibiotic</b>?", "options": ["Differences between individuals belonging to the same species", "An alternative form of a gene that can occupy the same position on a chromosome", "A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "The ability of bacteria to survive treatment with an antibiotic, developed through natural selection"], "correct": 2, "explanation": "A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses"}, {"id": "term_18", "type": "mcq", "question": "What is the definition of <b>Penicillin</b>?", "options": ["Differences between individuals belonging to the same species", "Methicillin-resistant Staphylococcus aureus; a bacterium that has become resistant to many antibiotics through natural selection", "A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category", "An antibiotic that kills bacteria by preventing them from forming cell walls, causing them to burst open"], "correct": 3, "explanation": "An antibiotic that kills bacteria by preventing them from forming cell walls, causing them to burst open"}, {"id": "term_19", "type": "mcq", "question": "What is the definition of <b>Antibiotic resistance</b>?", "options": ["A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "The process by which humans choose organisms with desirable characteristics to breed together, also called artificial selection", "A genetic change; it is the way that new alleles are formed", "The ability of bacteria to survive treatment with an antibiotic, developed through natural selection"], "correct": 3, "explanation": "The ability of bacteria to survive treatment with an antibiotic, developed through natural selection"}, {"id": "term_20", "type": "mcq", "question": "What is the definition of <b>MRSA</b>?", "options": ["Methicillin-resistant Staphylococcus aureus; a bacterium that has become resistant to many antibiotics through natural selection", "A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "Variation where there is a limited number of phenotypes with distinct categories, such as blood groups A, B, AB, and O", "The tendency of organisms to produce many more offspring than will survive to adulthood"], "correct": 0, "explanation": "Methicillin-resistant Staphylococcus aureus; a bacterium that has become resistant to many antibiotics through natural selection"}, {"id": "term_21", "type": "mcq", "question": "What is the definition of <b>Selective breeding</b>?", "options": ["Another name for selective breeding; the process by which humans select organisms with desirable features to breed", "The process by which humans choose organisms with desirable characteristics to breed together, also called artificial selection", "Variation where there is a limited number of phenotypes with distinct categories, such as blood groups A, B, AB, and O", "A random change in the base sequence of DNA"], "correct": 1, "explanation": "The process by which humans choose organisms with desirable characteristics to breed together, also called artificial selection"}, {"id": "term_22", "type": "mcq", "question": "What is the definition of <b>Artificial selection</b>?", "options": ["Another name for selective breeding; the process by which humans select organisms with desirable features to breed", "A medicinal drug that kills bacteria in the body without harming human cells; does not work against viruses", "A group of organisms of the same species living in the same area at the same time", "The observable characteristics of an organism, resulting from the interaction of its genotype with the environment"], "correct": 0, "explanation": "Another name for selective breeding; the process by which humans select organisms with desirable features to breed"}, {"id": "term_23", "type": "mcq", "question": "What is the definition of <b>Histogram</b>?", "options": ["A random change in the base sequence of DNA", "A type of chart used to display continuous variation, where bars touch each other and the x-axis has a continuous scale", "An alternative form of a gene that can occupy the same position on a chromosome", "A genetic change; it is the way that new alleles are formed"], "correct": 1, "explanation": "A type of chart used to display continuous variation, where bars touch each other and the x-axis has a continuous scale"}, {"id": "term_24", "type": "mcq", "question": "What is the definition of <b>Bar chart</b>?", "options": ["The shape produced when continuous variation data are plotted as a line graph, with most values near the mean", "A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category", "A random change in the base sequence of DNA", "The process by which organisms with the best adaptive features are more likely to survive and reproduce, passing their advantageous alleles to the next generation"], "correct": 1, "explanation": "A type of chart used to display discontinuous variation, where bars have gaps between them and each bar represents a distinct category"}, {"id": "term_25", "type": "mcq", "question": "What is the definition of <b>Bell-shaped curve</b>?", "options": ["Variation where there is a limited number of phenotypes with distinct categories, such as blood groups A, B, AB, and O", "The shape produced when continuous variation data are plotted as a line graph, with most values near the mean", "The ability of bacteria to survive treatment with an antibiotic, developed through natural selection", "Characteristics that help an organism survive in its particular environment"], "correct": 1, "explanation": "The shape produced when continuous variation data are plotted as a line graph, with most values near the mean"}], "freeform": [{"id": "qa_0", "type": "freeform", "question": "How are new alleles formed?\nA) by artificial selection\nB) by continuous variation\nC) by discontinuous variation\nD) by mutation", "answer": "D) by mutation. Mutation is the only way that new alleles are formed. It involves a random change in the base sequence of DNA, creating a new version of a gene. Artificial selection and the types of variation are not mechanisms for creating new alleles \u2014 they only act on existing variation.", "marks": null}, {"id": "qa_1", "type": "freeform", "question": "Complete the following sentences.\na) Variation can be defined as differences between individuals belonging to the same _________.\nb) Sometimes, the differences are clear-cut, and each individual fits into one of a small number of defined categories. This is called _________ variation.\nc) In other cases, the differences have no definite categories. This is called _________ variation.", "answer": "a) species\nb) discontinuous\nc) continuous", "marks": null}], "truefalse": [{"id": "tf_0", "type": "truefalse", "statement": "Bar charts are used for discontinuous variation. Each category is a separate bar with gaps between them. There is no continuous scale on the x-axis.", "correct": true, "explanation": "Bar charts are used for discontinuous variation. Each category is a separate bar with gaps between them. There is no continuous scale on the x-axis."}, {"id": "tf_1", "type": "truefalse", "statement": "Histograms (frequency diagrams) are used for continuous variation. The bars touch each other because the scale on the x-axis goes up steadily and is continuous.", "correct": true, "explanation": "Histograms (frequency diagrams) are used for continuous variation. The bars touch each other because the scale on the x-axis goes up steadily and is continuous."}, {"id": "tf_2", "type": "truefalse", "statement": "Tuna have streamlined bodies, strong swimming muscles, and more mitochondria in their muscle cells for greater energy release through aerobic respiration.", "correct": true, "explanation": "Tuna have streamlined bodies, strong swimming muscles, and more mitochondria in their muscle cells for greater energy release through aerobic respiration."}, {"id": "tf_3", "type": "truefalse", "statement": "Before the Industrial Revolution (pre-1849):", "correct": true, "explanation": "Before the Industrial Revolution (pre-1849):"}, {"id": "tf_4", "type": "truefalse", "statement": "During industrialisation (1849\u20131958):", "correct": true, "explanation": "During industrialisation (1849\u20131958):"}, {"id": "tf_5", "type": "truefalse", "statement": "MRSA stands for methicillin-resistant Staphylococcus aureus. It is a major concern in healthcare:", "correct": true, "explanation": "MRSA stands for methicillin-resistant Staphylococcus aureus. It is a major concern in healthcare:"}, {"id": "tf_6", "type": "truefalse", "statement": "Example \u2014 Improving milk production in cattle (5 steps):", "correct": true, "explanation": "Example \u2014 Improving milk production in cattle (5 steps):"}]};
+let allQ = [];
+let idx = 0;
+let score = 0;
+let answered = 0;
+
+function init() {
+  allQ = [...(DATA.mcq||[]), ...(DATA.truefalse||[]), ...(DATA.freeform||[])];
+  if (!allQ.length) { document.getElementById('scoreDisplay').textContent = 'No questions available.'; return; }
+  idx = 0; score = 0; answered = 0;
+  renderAll();
+  showQuestion(0);
+}
+
+function renderAll() {
+  const c = document.getElementById('questionsContainer');
+  c.innerHTML = '';
+  allQ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q_' + i;
+
+    let typeLabel = q.type === 'mcq' ? 'Multiple Choice' : q.type === 'truefalse' ? 'True / False' : 'Written Answer';
+    let inner = `<div class="q-number">Question ${i+1} of ${allQ.length}</div>`;
+    inner += `<span class="q-type">${typeLabel}</span>`;
+
+    if (q.type === 'mcq') {
+      inner += `<div class="q-text">${q.question}</div>`;
+      q.options.forEach((o, oi) => {
+        inner += `<button class="option" data-qi="${i}" data-oi="${oi}" onclick="answerMCQ(${i},${oi})">${o}</button>`;
+      });
+      inner += `<div class="explanation" id="expl_${i}">${q.explanation||''}</div>`;
+    } else if (q.type === 'truefalse') {
+      inner += `<div class="q-text">${q.statement}</div>`;
+      inner += `<div class="tf-btns"><button data-qi="${i}" data-val="true" onclick="answerTF(${i},true)">True</button>`;
+      inner += `<button data-qi="${i}" data-val="false" onclick="answerTF(${i},false)">False</button></div>`;
+      inner += `<div class="explanation" id="expl_${i}">Correct statement: ${q.explanation||''}</div>`;
+    } else {
+      inner += `<div class="q-text">${q.question}</div>`;
+      inner += `<textarea class="freeform-area" id="ans_${i}" placeholder="Type your answer..."></textarea>`;
+      inner += `<div class="explanation" id="expl_${i}"><b>Model answer:</b> ${q.answer||''}</div>`;
+    }
+
+    inner += `<div class="nav-btns">`;
+    if (q.type === 'freeform') inner += `<button class="btn-reveal" onclick="revealFreeform(${i})">Show Answer</button>`;
+    else inner += `<span></span>`;
+    inner += `<button class="btn-next" id="next_${i}" onclick="nextQ()">${i===allQ.length-1?'Finish':'Next →'}</button>`;
+    inner += `</div>`;
+
+    card.innerHTML = inner;
+    c.appendChild(card);
+  });
+}
+
+function showQuestion(n) {
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  const card = document.getElementById('q_' + n);
+  if (card) card.classList.add('active');
+  document.getElementById('progressFill').style.width = ((n+1)/allQ.length*100) + '%';
+  document.getElementById('scoreDisplay').textContent = `Question ${n+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function answerMCQ(qi, oi) {
+  const q = allQ[qi];
+  const btns = document.querySelectorAll(`button[data-qi="${qi}"]`);
+  btns.forEach(b => { b.disabled = true; b.classList.remove('selected'); });
+  btns[oi].classList.add('selected');
+  if (oi === q.correct) { btns[oi].classList.add('correct'); score++; }
+  else { btns[oi].classList.add('wrong'); btns[q.correct].classList.add('correct'); }
+  answered++;
+  document.getElementById('expl_' + qi).classList.add('show');
+  document.getElementById('scoreDisplay').textContent = `Question ${qi+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function answerTF(qi, val) {
+  const q = allQ[qi];
+  const btns = document.querySelectorAll(`button[data-qi="${qi}"]`);
+  btns.forEach(b => b.disabled = true);
+  const correct = val === q.correct;
+  btns.forEach(b => {
+    if (String(b.dataset.val) === String(q.correct)) b.classList.add('correct');
+    if (b.dataset.val === String(val) && !correct) b.classList.add('wrong');
+  });
+  if (correct) score++;
+  answered++;
+  document.getElementById('expl_' + qi).classList.add('show');
+  document.getElementById('scoreDisplay').textContent = `Question ${qi+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function revealFreeform(qi) {
+  document.getElementById('expl_' + qi).classList.add('show');
+  answered++;
+  document.getElementById('scoreDisplay').textContent = `Question ${qi+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function nextQ() {
+  idx++;
+  if (idx >= allQ.length) { showResults(); return; }
+  showQuestion(idx);
+}
+
+function showResults() {
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  const pct = answered > 0 ? Math.round(score/answered*100) : 0;
+  document.getElementById('finalScore').textContent = pct + '%';
+  let grade = pct >= 90 ? 'Outstanding!' : pct >= 70 ? 'Great work!' : pct >= 50 ? 'Good effort — keep studying!' : 'Review the material and try again.';
+  document.getElementById('gradeText').textContent = grade + ` (${score}/${answered} correct)`;
+  document.getElementById('resultsCard').style.display = 'block';
+  document.getElementById('progressFill').style.width = '100%';
+  // Save to localStorage for dashboard
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_quiz_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), score, total: answered, pct });
+    localStorage.setItem('sf_quiz_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+
+function restart() {
+  document.getElementById('resultsCard').style.display = 'none';
+  init();
+}
+
+init();
+</script>
+</body>
+</html>

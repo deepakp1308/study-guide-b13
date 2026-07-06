@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B13 Variation and Selection — Cambridge IGCSE Biology Study Guide — Exam Simulator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; line-height: 1.6; }
+  .header { background: #1a3c5e; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 22px; }
+  .timer { font-size: 28px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .timer.warning { color: #ff9800; }
+  .timer.danger { color: #ff4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .exam-info {
+    background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .exam-info .stat { display: inline-block; margin: 0 16px; }
+  .exam-info .stat-val { font-size: 24px; font-weight: 700; color: #2a5f8f; }
+  .exam-info .stat-label { font-size: 12px; color: #888; }
+  .q-card {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-card .q-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .q-card .q-num { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .q-card .q-marks { font-size: 12px; color: #2a5f8f; font-weight: 600; }
+  .q-card .q-text { font-size: 16px; margin-bottom: 12px; }
+  .q-card textarea {
+    width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  .q-card textarea:focus { border-color: #2a5f8f; outline: none; }
+  .answer-reveal {
+    margin-top: 12px; padding: 12px 16px; background: #f0faf0;
+    border-left: 3px solid #2d8a4e; border-radius: 4px; font-size: 14px;
+    display: none; white-space: pre-wrap;
+  }
+  .answer-reveal.show { display: block; }
+  .controls { text-align: center; margin: 24px 0; }
+  .controls button {
+    padding: 12px 32px; border: none; border-radius: 8px; font-size: 16px;
+    font-weight: 600; cursor: pointer; margin: 0 8px;
+  }
+  .btn-start { background: #2a5f8f; color: white; }
+  .btn-start:hover { background: #1a3c5e; }
+  .btn-submit { background: #2d8a4e; color: white; }
+  .btn-submit:hover { background: #1d6a3e; }
+  .btn-show { background: #e0e0e0; color: #333; }
+  .btn-show:hover { background: #d0d0d0; }
+  .hidden { display: none; }
+  .results {
+    background: white; border-radius: 12px; padding: 32px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .results h2 { font-size: 28px; margin-bottom: 16px; }
+  .results .time-taken { font-size: 18px; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>B13 Variation and Selection — Cambridge IGCSE Biology Study Guide — Exam Simulator</h1>
+  <div class="timer" id="timer">--:--</div>
+</div>
+<div class="container">
+  <div class="exam-info" id="examInfo">
+    <div class="stat"><div class="stat-val" id="totalQ">-</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val" id="totalM">-</div><div class="stat-label">Total Marks</div></div>
+    <div class="stat"><div class="stat-val" id="timeLimit">-</div><div class="stat-label">Minutes</div></div>
+    <div style="margin-top:16px;">
+      <button class="btn-start" id="btnStart" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+  <div id="questionsArea" class="hidden"></div>
+  <div id="submitArea" class="hidden controls">
+    <button class="btn-submit" onclick="submitExam()">Submit &amp; View Answers</button>
+  </div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+<script>
+const EXAM = {"title": "B13 Variation and Selection \u2014 Cambridge IGCSE Biology Study Guide", "timeMinutes": 45, "questions": [{"id": "Question B13.01", "question": "State whether each of these features shows continuous variation or discontinuous variation.\na) Blood group in humans\nb) Foot length in humans\nc) Leaf length in a species of tree\nd) Presence of horns in cattle", "answer": "a) Discontinuous variation \u2014 there are only four distinct blood group categories (A, B, AB, O) with no intermediates.\nb) Continuous variation \u2014 foot length can be any value within a range, with no distinct categories.\nc) Continuous variation \u2014 leaf length varies along a complete range of values with no distinct categories.\nd) Discontinuous variation \u2014 cattle either have horns or they do not; there is no intermediate category.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.02", "question": "For each of the examples in a to d above, suggest whether the variation is caused by genes alone, or by both genes and environment.", "answer": "a) Genes alone \u2014 blood group is determined entirely by the alleles inherited from parents and is not affected by the environment.\nb) Both genes and environment \u2014 foot length is influenced by genes (inherited potential for growth) but also by environmental factors such as nutrition during growth.\nc) Both genes and environment \u2014 leaf length is partly genetic but is also influenced by environmental factors such as light intensity, water availability, and soil nutrients.\nd) Genes alone \u2014 the presence or absence of horns in cattle is controlled by specific alleles and is not affected by the environment.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.03", "question": "In peas, seeds can be either yellow or green. Plants grown from green seeds are pure-breeding, but plants grown from yellow seeds can produce some green seeds when they are bred together.\na) Is this an example of continuous or discontinuous variation? Explain your answer.\nb) Explain how this variation is caused.", "answer": "a) This is discontinuous variation. The seeds are either yellow or green \u2014 there are only two distinct categories with no intermediate colours. Each seed fits into one definite category.\nb) The variation is caused by genes (alleles). Yellow is the dominant allele and green is the recessive allele. Plants grown from green seeds are homozygous recessive (gg) and always breed true. Plants from yellow seeds can be heterozygous (Gg). When two heterozygous yellow plants are crossed (Gg \u00d7 Gg), the offspring include some homozygous recessive (gg) individuals which are green. This follows a typical 3:1 Mendelian ratio.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.04", "question": "Figure B13.06 shows a maize cob. Each of the kernels (fruits) in the cob is a new individual.\na) Does colour in maize kernels show continuous or discontinuous variation? Explain your answer.\nb) Estimate the ratio of white : brown kernels in the maize cob.\nc) Suggest suitable symbols for the alleles that have produced these colours, and also suggest the genotypes of the parents that produced the offspring in this maize cob.", "answer": "a) Discontinuous variation \u2014 each kernel is either white or brown (dark). There are distinct categories with no intermediate colours.\nb) The ratio appears to be approximately 3 white : 1 brown (or close to 3:1), which is a typical Mendelian monohybrid ratio.\nc) Using B for the dominant allele (white) and b for the recessive allele (brown):\n- White kernels have genotype BB or Bb.\n- Brown kernels have genotype bb.\n- The approximately 3:1 ratio suggests both parents were heterozygous: Bb \u00d7 Bb.\n- This cross produces offspring in the ratio 1 BB : 2 Bb : 1 bb, giving 3 white : 1 brown.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.05", "question": "Look at the four numbered points summarising how natural selection happens, near the beginning of Topic B13.02 Selection. Use these four points to summarise how selection caused the proportion of dark peppered moths near Manchester to increase at the end of the 19th century.", "answer": "1. Variation: There was variation in the population of peppered moths. Some had the allele for pale speckled wings and some had the allele for dark wings. The dark colour was caused by a dominant allele.\n2. Overproduction: The moths produced many more offspring than would survive to become adults. Many eggs and caterpillars would die before reaching adulthood.\n3. Struggle for existence: When pollution from factories killed the lichens on tree trunks near Manchester, the bark became dark. Dark moths were now better camouflaged on the dark bark, while pale moths were easily seen. Birds (the selection pressure) ate more of the visible pale moths. Dark moths had a better chance of surviving.\n4. Alleles passed on: The dark moths, which survived, were more likely to reproduce and pass on the dom", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.06", "question": "Today, in the 21st century, air quality in Britain is much better than it was in the past. It is now very rare to see a dark peppered moth in Britain. Explain how selection has caused this reversal in the proportions of pale and dark peppered moths in the population.", "answer": "Clean air legislation reduced pollution, allowing lichens to regrow on tree trunks. The tree trunks became pale and lichen-covered again. Now, the pale speckled moths were better camouflaged against lichen-covered bark, while dark moths were easily visible to birds. Birds (the selection pressure) ate more dark moths. Pale moths had a better chance of surviving and reproducing, so they passed on their alleles for pale colouring more frequently. Over generations, the allele for pale wings became more common again, and the allele for dark wings became rare. This is why it is now very rare to see a dark peppered moth in Britain \u2014 natural selection has reversed to favour the pale form once again.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.07", "question": "Sheep produce methane, which is a greenhouse gas. In New Zealand, farmers are using selective breeding to produce flocks of sheep that produce less methane. Outline how they can do this.", "answer": "1. Measure methane production: Test all the sheep in the flock and measure how much methane each individual produces.\n2. Select low producers: Choose the sheep (both males and females) that produce the least methane.\n3. Breed selected individuals: Breed these low-methane sheep together.\n4. Test offspring: When the offspring grow to adulthood, measure their methane production.\n5. Select and repeat: From this new generation, again choose the individuals that produce the least methane and breed them together.\n6. Continue for many generations: Repeat this process over many generations. Over time, the flock will produce progressively less methane as the alleles for lower methane production become more common.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B13.08", "question": "Wheat is a cereal crop that is attacked by many different pests, including a fungus called yellow rust. Some varieties of wheat have quite good resistance to yellow rust, but do not produce high yields.\na) Describe how you could use selective breeding to produce a new variety of wheat that has good resistance to yellow rust and produces high yields.\nb) When resistant varieties of wheat are produced by selective breeding, it is often found that, after a few years, they are infected by yellow rust again. Explain how natural selection might cause the yellow rust to become able to infect the resistant varieties of wheat.", "answer": "a) 1. Cross-pollinate a wheat variety that has good resistance to yellow rust with a variety that produces high yields.\n2. Grow the offspring and expose them to yellow rust.\n3. From the offspring, select individuals that show both good resistance to yellow rust AND high yields.\n4. Breed these selected individuals together.\n5. Repeat steps 2\u20134 over many generations until a stable variety is produced that reliably shows both high yield and good yellow rust resistance.\n\nb) In the population of yellow rust fungus, there is natural genetic variation due to mutations. Some individual fungi may have alleles that allow them to infect the resistant wheat variety. When the resistant wheat is widely planted, the fungi that cannot infect it die (no food source), while any fungi with the allele for ove", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 1", "question": "How are new alleles formed?\nA) by artificial selection\nB) by continuous variation\nC) by discontinuous variation\nD) by mutation", "answer": "D) by mutation. Mutation is the only way that new alleles are formed. It involves a random change in the base sequence of DNA, creating a new version of a gene. Artificial selection and the types of variation are not mechanisms for creating new alleles \u2014 they only act on existing variation.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 2", "question": "Identify which process almost always results in adaptation to the environment.\nA) artificial selection\nB) mutation\nC) natural selection\nD) selective breeding", "answer": "C) natural selection. Natural selection is the process that almost always results in adaptation to the environment. Organisms with the best adaptive features for their environment are more likely to survive and reproduce, passing their advantageous alleles to the next generation. Over time, the population becomes better adapted. Artificial selection and selective breeding result in adaptation to human needs, not to the natural environment. Mutation is random and does not direct adaptation.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 3", "question": "Complete the following sentences.\na) Variation can be defined as differences between individuals belonging to the same _________.\nb) Sometimes, the differences are clear-cut, and each individual fits into one of a small number of defined categories. This is called _________ variation.\nc) In other cases, the differences have no definite categories. This is called _________ variation.", "answer": "a) species\nb) discontinuous\nc) continuous", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 4", "question": "A farmer used selective breeding to try to improve the milk yield in her herd of cows. The graph shows the mean yield of milk per cow over the 12 years that the farmer carried out selective breeding.\na) Describe the changes in mean milk yield during the selective breeding programme.\nb) Describe how the breeder would have carried out the breeding programme.\nc) Explain why the breeder does not need to know anything about the genes that affect milk production, in order to carry out a successful breeding programme.\nd) The mean percentage protein content of the milk in year 1 was 3.83. This steadily fell, reaching 3.79 in year 12. Suggest why this happened.", "answer": "a) The mean milk yield increased overall from about 4100 kg per cow in year 1 to about 4500 kg per cow in year 11. The increase was not steady \u2014 there were some fluctuations (dips and rises) between years, but the general trend was a clear upward increase over the 12-year period. The greatest rate of increase appeared to be between years 3 and 5 and again between years 8 and 10.\n\nb) The breeder would have:\n1. Measured the milk yield of all cows in the herd.\n2. Selected only the cows that produced the highest milk yields.\n3. Chosen a bull whose mother, sisters, or daughters were known to produce high milk yields.\n4. Bred the selected high-yielding cows with the chosen bull.\n5. When the female calves grew to adults, measured their milk yields and again selected only the highest-yielding cows", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 5", "question": "The graph shows the number of deaths caused by MRSA and by non-resistant Staphylococcus aureus in a European country between 1993 and 2012.\na) Describe the changes in the number of deaths from MRSA between 1993 and 2012.\nb) The percentage of deaths from S. aureus that were caused by MRSA in 1993 was 8.3%. Calculate the percentage of deaths from S. aureus that were caused by MRSA in 2006.\nc) In 2006, new procedures were introduced into hospitals to try to prevent the increase in cases of MRSA. Suggest and explain two changes that could have helped to cause the subsequent change in the number of cases of MRSA shown on the graph.", "answer": "a) The number of deaths from MRSA increased steadily from about 400 in 1993 to a peak of approximately 2100 in 2006. After 2006, the number of deaths from MRSA decreased sharply, falling to approximately 500 by 2012. So the overall pattern was a rise from 1993 to 2006, followed by a decline from 2006 to 2012.\n\nb) From the graph in 2006: MRSA deaths \u2248 2100, non-resistant S. aureus deaths \u2248 200. Total S. aureus deaths = 2100 + 200 = 2300.\nPercentage caused by MRSA = (2100 \u00f7 2300) \u00d7 100 = 91.3% (approximately).\n\nc) Two changes that could have caused the decrease in MRSA cases after 2006:\n\n1. Stricter hygiene procedures \u2014 Hospitals could have introduced more thorough hand-washing protocols and stricter cleaning of wards and equipment. MRSA spreads by contact, so better hygiene would reduce tra", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 6", "question": "Gene mutation is a source of genetic variation in a population.\na) Define gene mutation.\nb) State two factors that can increase the rate of gene mutation.", "answer": "a) A gene mutation is a random change in the base sequence of DNA. This can result in a new allele being formed, which may code for a different protein or no functional protein at all.\n\nb) Two factors that can increase the rate of gene mutation:\n1. Ionising radiation \u2014 such as ultraviolet (UV) light, X-rays, or gamma rays. These forms of radiation can damage DNA and increase the likelihood of errors in the base sequence.\n2. Certain chemicals (mutagens) \u2014 such as chemicals found in cigarette smoke (e.g., tar), or other mutagenic substances. These chemicals can interact with DNA and cause changes to the base sequence.\n\n---\n\n## Exam Focus Priorities\n\n1. Be able to classify any given characteristic as continuous or discontinuous variation, and explain why \u2014 this is a very common exam question.", "marks": 2, "hasImage": false, "imagePath": null}], "totalMarks": 28};
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = null;
+
+document.getElementById('totalQ').textContent = EXAM.questions.length;
+document.getElementById('totalM').textContent = EXAM.totalMarks;
+document.getElementById('timeLimit').textContent = EXAM.timeMinutes;
+
+function startExam() {
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  document.getElementById('submitArea').classList.remove('hidden');
+  secondsLeft = EXAM.timeMinutes * 60;
+  startTime = Date.now();
+  renderQuestions();
+  timerInterval = setInterval(tick, 1000);
+  tick();
+}
+
+function tick() {
+  secondsLeft--;
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (secondsLeft < 300 ? (secondsLeft < 60 ? ' danger' : ' warning') : '');
+  if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+
+function renderQuestions() {
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+  EXAM.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} — ${q.id}</span>
+        <span class="q-marks">[${q.marks} marks]</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <textarea id="ans_${i}" placeholder="Write your answer here..."></textarea>
+      <div class="answer-reveal" id="reveal_${i}"><b>Model Answer:</b><br>${q.answer}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  document.getElementById('submitArea').classList.add('hidden');
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.add('show'));
+  document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+  document.getElementById('timer').textContent = 'DONE';
+  document.getElementById('timer').className = 'timer';
+
+  const results = document.getElementById('resultsArea');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="results">
+      <h2>Exam Complete</h2>
+      <div class="time-taken">Time taken: ${m}m ${s}s</div>
+      <p style="margin-top:12px;color:#555;">Model answers shown below each question. Review your responses.</p>
+    </div>
+  `;
+
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_exam_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), questions: EXAM.questions.length, totalMarks: EXAM.totalMarks, timeSec: elapsed });
+    localStorage.setItem('sf_exam_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
